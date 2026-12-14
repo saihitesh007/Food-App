@@ -9,7 +9,7 @@ import Cart from "./Cart";
 import { useSelector } from "react-redux"; 
 
 function App() {
-   let cartItems = useSelector(globalState => globalState.cart.items);
+   let cartItems = useSelector(globalState => globalState.cart);
   return (
     <>
       <BrowserRouter>
