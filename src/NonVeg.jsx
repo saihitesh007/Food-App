@@ -1,9 +1,7 @@
-
-import React from 'react'
-import './NonVeg.css'
+import React from 'react';
+import './NonVeg.css';
 
 function NonVeg() {
-
   const nonVegItems = [
     { id: 1, name: 'Chicken Biryani', price: 180, image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500' },
     { id: 2, name: 'Chicken 65', price: 150, image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=500' },
@@ -20,35 +18,54 @@ function NonVeg() {
     { id: 13, name: 'Mutton Curry', price: 260, image: 'https://images.unsplash.com/photo-1545247181-516773cae754?w=500' },
     { id: 14, name: 'Fish Biryani', price: 220, image: 'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=500' },
     { id: 15, name: 'Chicken Lollipop', price: 170, image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500' }
-  ]
+  ];
 
   return (
-    <div className="nonveg-container">
-
-      <h1>🍗 Non-Vegetarian Food Menu</h1>
-      <p className="nonveg-subtitle">
-        Delicious, Fresh & Tasty Non-Veg Foods
-      </p>
+    <section className="nonveg-container">
+      <div className="menu-hero nonveg-hero">
+        <div className="menu-badge nonveg-menu-badge">
+          <span className="nonveg-mark" aria-hidden="true">
+            <span />
+          </span>
+          CLAY OVEN &amp; GRILL KITCHEN
+        </div>
+        <h1>The Smokehouse &amp; Grill Menu</h1>
+        <p className="nonveg-subtitle">
+          Slow-cooked Awadhi biryanis, charcoal-kissed tandoori cuts, and coastal spice classics.
+        </p>
+        <div className="menu-meta-bar">
+          <span>🔥 {nonVegItems.length} Chef Grill Plates</span>
+          <span>•</span>
+          <span>Charcoal &amp; Spice Infused</span>
+        </div>
+      </div>
 
       <div className="nonveg-grid">
-
         {nonVegItems.map((item) => (
-          <div className="nonveg-card" key={item.id}>
-
-            <img src={item.image} alt={item.name} />
-
-            <div className="nonveg-info">
-              <h3>{item.name}</h3>
-              <p>₹{item.price}</p>
-              <button>Order Now</button>
+          <article className="nonveg-card" key={item.id}>
+            <div className="nonveg-card-media">
+              <img src={item.image} alt={item.name} />
+              <span className="card-diet-pill nonveg-pill-badge">
+                <span className="nonveg-mark" aria-hidden="true">
+                  <span />
+                </span>
+                NON-VEG
+              </span>
             </div>
 
-          </div>
+            <div className="nonveg-info">
+              <div className="nonveg-title-row">
+                <h3>{item.name}</h3>
+                <p className="nonveg-price">₹{item.price}</p>
+              </div>
+              <span className="nonveg-caption">Fire-roasted &amp; plated fresh in our kitchen</span>
+              <button>Order Now</button>
+            </div>
+          </article>
         ))}
-
       </div>
-    </div>
-  )
+    </section>
+  );
 }
 
-export default NonVeg
+export default NonVeg;

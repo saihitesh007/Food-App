@@ -1,99 +1,202 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.veg-container {
+  padding: 40px max(4vw, 24px) 76px;
+  background: radial-gradient(circle at top center, #edf6ef 0%, #faf6f0 320px);
+  min-height: 100vh;
 }
 
-.veg-container {
-  padding: 30px;
-  background-color: #f5f7f2;
-  min-height: 100vh;
+.menu-hero {
+  max-width: 780px;
+  margin: 0 auto 42px;
   text-align: center;
 }
 
+.menu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  margin-bottom: 14px;
+}
+
+.veg-menu-badge {
+  background: var(--veg-soft);
+  color: var(--veg);
+  border: 1px solid #cbe6d5;
+}
+
+.veg-mark {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--veg);
+  border-radius: 3px;
+  display: inline-grid;
+  place-items: center;
+  background: #fff;
+}
+
+.veg-mark span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--veg);
+}
+
 .veg-container h1 {
-  color: #245c32;
-  font-size: 32px;
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 600;
+  letter-spacing: -0.6px;
   margin-bottom: 10px;
 }
 
 .subtitle {
-  color: #777;
-  margin-bottom: 30px;
-  font-size: 16px;
+  color: var(--ink-muted);
+  font-size: 15px;
+  max-width: 560px;
+  margin: 0 auto 18px;
+}
+
+.menu-meta-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 
 .veg-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  gap: 24px;
   max-width: 1200px;
-  margin: auto;
+  margin: 0 auto;
 }
 
 .veg-card {
-  background: white;
-  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .veg-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: #cde2d3;
 }
 
-.veg-card img {
+.veg-card-media {
+  position: relative;
+  height: 215px;
+  overflow: hidden;
+}
+
+.veg-card-media img {
   width: 100%;
-  height: 200px;
+  height: 100%;
   object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.veg-card:hover .veg-card-media img {
+  transform: scale(1.06);
+}
+
+.card-diet-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 253, 249, 0.95);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.veg-pill-badge {
+  color: var(--veg);
 }
 
 .veg-info {
-  padding: 18px;
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.veg-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .veg-info h3 {
-  color: #333;
+  font-family: var(--font-display);
+  color: var(--ink);
   font-size: 19px;
-  margin-bottom: 10px;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
-.veg-info p {
-  color: #23823c;
-  font-size: 20px;
-  font-weight: bold;
-  margin-bottom: 15px;
+.veg-price {
+  color: var(--veg);
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.veg-caption {
+  margin: 7px 0 18px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
 }
 
 .veg-info button {
-  background-color: #23823c;
-  color: white;
+  margin-top: auto;
+  width: 100%;
+  background-color: var(--veg);
+  color: #fff;
   border: none;
-  padding: 10px 22px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 15px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .veg-info button:hover {
-  background-color: #155c29;
+  background-color: var(--veg-dark);
+  transform: translateY(-1px);
 }
 
-/* Tablet */
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .veg-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Mobile */
-@media (max-width: 600px) {
+@media (max-width: 620px) {
   .veg-grid {
     grid-template-columns: 1fr;
-  }
-
-  .veg-container h1 {
-    font-size: 25px;
   }
 }
