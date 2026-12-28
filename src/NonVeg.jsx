@@ -25,7 +25,7 @@ function NonVeg() {
   ];
 
   let dispatch = useDispatch();
- 
+
   return (
     <section className="nonveg-container">
        <ToastContainer position="top-right"autoClose={2000} />
