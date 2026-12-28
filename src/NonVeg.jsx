@@ -1,5 +1,9 @@
 import React from 'react';
 import './NonVeg.css';
+import { useDispatch } from 'react-redux';
+import { addToCart } from './CartSlice';
+import 'react-toastify/dist/ReactToastify.css';
+import { toast, ToastContainer } from 'react-toastify';
 
 function NonVeg() {
   const nonVegItems = [
@@ -20,8 +24,12 @@ function NonVeg() {
     { id: 15, name: 'Chicken Lollipop', price: 170, image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500' }
   ];
 
+  let dispatch = useDispatch();
+ 
   return (
     <section className="nonveg-container">
+       <ToastContainer position="top-right"autoClose={2000} />
+
       <div className="menu-hero nonveg-hero">
         <div className="menu-badge nonveg-menu-badge">
           <span className="nonveg-mark" aria-hidden="true">
@@ -59,7 +67,12 @@ function NonVeg() {
                 <p className="nonveg-price">₹{item.price}</p>
               </div>
               <span className="nonveg-caption">Fire-roasted &amp; plated fresh in our kitchen</span>
-              <button>Order Now</button>
+              <button onClick={() => {
+                dispatch(addToCart(item));
+                 toast.success(`Product ${item.name} added to cart successfully!`)
+              }}>
+                + Add to Cart
+              </button>
             </div>
           </article>
         ))}

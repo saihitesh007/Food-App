@@ -70,7 +70,7 @@ function Veg() {
               <button
                 onClick={() => {
                   dispatch(addToCart(item));
-                  toast.success(`Product ${item.name} added to cart successfully!`);
+                  toast.success(`Product ${item.name} added to cart successfully!`)
                 }}
               >
                 + Add to Cart

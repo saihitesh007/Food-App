@@ -1,10 +1,14 @@
-import React from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import React, { useState } from 'react';
+import { useSelector, useDispatch, } from 'react-redux';
 import { Link } from 'react-router-dom';
 import './App.css';
 import { ToastContainer, toast } from 'react-toastify';
 import { removeFromCart, IncreaseQuantity, decreaseQuantity, clearCart } from './CartSlice';
 import { QRCode } from 'react-qr-code';
+import emailjs from '@emailjs/browser';
+import Swal from "sweetalert2";
+import confetti from "canvas-confetti";
+
 function Cart() {
   const cartItems = useSelector((state) => state.cart);
 
@@ -13,6 +17,58 @@ function Cart() {
     0
   );
   let dispatch = useDispatch();
+
+  const [customerEmail, setCustomerEmail] = useState('');
+
+  let tax=totalPrice * 0.18;
+  let shipping=totalPrice*0.05;
+  let platformFee=totalPrice*0.02;
+  let total=totalPrice+tax+shipping+platformFee;
+
+    const templateParams = {
+    order_id: "ORDER123",
+    orders: cartItems.map((item) => ({
+      name: item.name,
+      price: (item.price * item.quantity).toFixed(2),
+      units: item.quantity,
+    })),
+    cost: {
+      shipping: shipping.toFixed(2),
+      platformFee: platformFee.toFixed(2),
+      tax: tax.toFixed(2),
+      total: total.toFixed(2),
+    },
+    email: customerEmail,
+  };
+
+  let handleCheckout = () => {
+    emailjs.send("service_25j9uay", "template_u7aypte", templateParams, "golNiZvAfEJjTy5oi")
+      .then(() => {
+        Swal.fire({
+        icon: "success",
+         title: "✅ Order Placed!",
+      text: `Your order has been placed successfully.\nOrder ID: ${12345}`,
+
+	  showConfirmButton: true,
+	  confirmButtonText: "Track Order",
+	  confirmButtonColor: "#2563eb",
+
+	  showCancelButton: true,
+      cancelButtonText: "Close",
+      cancelButtonColor: "#ef4444",
+
+	  timer: 3000,
+      timerProgressBar: true,
+    }).then(() => {
+	  confetti({
+		shapes:[confetti.shapeFromText({ text:"🦋"})],
+    particleCount:10000,
+		spread:200,
+	  }); })
+
+
+  }).catch((error) => {alert("❌ Email sending failed:", error);});
+}
 
   return (
     <section className="cart-page">
@@ -130,6 +186,18 @@ function Cart() {
                 Pay <strong>₹{totalPrice}</strong> directly to EmberStore using any UPI app
               </p>
             </div>
+            <div>
+        <label> 📧 Enter your Gmail to receive order confirmation </label>
+        <input
+          type="email"
+          value={customerEmail}
+          onChange={(e) => setCustomerEmail(e.target.value)}
+          placeholder="you@example.com"
+        />
+      </div>
+            <button onClick={handleCheckout}>
+              ✅ Checkout & Send Email
+            </button>
           </aside>
         </div>
       )}
